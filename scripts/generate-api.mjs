@@ -2,8 +2,8 @@ import { generateApi } from 'swagger-typescript-api';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 
-// Контракт собственного Go-сервиса. Генерация работает и при выключенном бэкенде.
-const spec = JSON.parse(readFileSync(resolve('backend/docs/swagger.json'), 'utf8'));
+// Описание API для генерации клиента. Запуск сервера не требуется.
+const spec = JSON.parse(readFileSync(resolve('openapi/swagger.json'), 'utf8'));
 // Авторизация выполняется вручную через axios, без сгенерированных методов.
 spec.paths = Object.fromEntries(Object.entries(spec.paths).filter(([path]) => path.startsWith('/sea-routes')));
 const names = {
