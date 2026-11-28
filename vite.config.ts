@@ -3,6 +3,12 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  server: { port: 3000, strictPort: true },
-  preview: { port: 3000, strictPort: true },
+  server: {
+    host: '127.0.0.1', port: 3000, strictPort: true,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8080', changeOrigin: true },
+      '/s3': { target: 'http://127.0.0.1:9010', changeOrigin: true, rewrite: path => path.replace(/^\/s3/, '') },
+    },
+  },
+  preview: { host: '127.0.0.1', port: 3000, strictPort: true },
 });

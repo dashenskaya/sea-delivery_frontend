@@ -9,6 +9,8 @@ export interface SeaRoute {
   imageUrl: string | null;
   videoUrl: string | null;
   likesCount: number;
+  isCreator?: boolean;
+  isLiked?: boolean;
 }
 
 export interface DistanceFilter { min: number; max: number }

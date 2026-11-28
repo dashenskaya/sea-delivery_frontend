@@ -1,7 +1,13 @@
 node_modules/
 dist/
 *.tsbuildinfo
-
 .env
 .env.*
 !.env.example
+.tmp/
+.vscode/
+.idea/
+*.exe
+*.out
+.DS_Store
+Thumbs.db

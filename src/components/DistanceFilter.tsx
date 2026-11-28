@@ -1,14 +1,13 @@
-import { useState, type FormEvent } from 'react';
+import { type FormEvent } from 'react';
 import { Button, Form } from 'react-bootstrap';
 import { MAX_DISTANCE, type DistanceFilter as Filter } from '../entities/seaRoute';
 
-interface Props { value: Filter; onApply: (filter: Filter) => void }
+interface Props { value: Filter; onChange: (filter: Filter) => void; onApply: () => void }
 
-export function DistanceFilter({ value, onApply }: Props) {
-  const [draft, setDraft] = useState(value);
+export function DistanceFilter({ value: draft, onChange: setDraft, onApply }: Props) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    onApply(draft);
+    onApply();
   }
   return <Form className="range-filter" onSubmit={submit}>
     <div className="range-area">
