@@ -5,6 +5,7 @@ import { seaRoutes as mocks } from '../mocks/seaRoutes';
 import { filterRoutes, nextRouteId, MAX_DISTANCE, type SeaRoute, type DistanceFilter } from '../entities/seaRoute';
 import { authSucceeded, loggedOut } from './authSlice';
 import type { RootState } from '.';
+import { mockOnly } from '../deployment';
 
 export interface SeaRoutesState {
   filter: DistanceFilter;
@@ -28,6 +29,7 @@ const thunk = createAsyncThunk.withTypes<{ state: RootState; rejectValue: string
 export const fetchSeaRoutes = thunk('seaRoutes/fetchSeaRoutes', async (_, { getState, rejectWithValue, signal }) => {
   const state = getState();
   const { min, max } = state.seaRoutes.appliedFilter;
+  if (mockOnly) return { routes: filterRoutes(mocks, { min, max }), source: 'mock' as const };
   try {
     const response = await seaRoutesApi.seaRoutes.getSeaRoutes({
       min_distance_nautical_miles: min, max_distance_nautical_miles: max,
@@ -45,13 +47,20 @@ export const fetchSeaRouteFeed = thunk('seaRoutes/fetchSeaRouteFeed', async (
   query: { sea_route_id?: number; next?: boolean }, { getState, rejectWithValue, signal },
 ) => {
   const guest = !getState().auth.user;
+  const mockRoute = () => {
+    const id = query.next && query.sea_route_id ? nextRouteId(mocks, query.sea_route_id) : query.sea_route_id;
+    return id === undefined ? mocks[0] : mocks.find(route => route.id === id);
+  };
+  if (mockOnly) {
+    const route = mockRoute();
+    return route ? { route, source: 'mock' as const } : rejectWithValue('Морской маршрут не найден');
+  }
   try {
     const response = await seaRoutesApi.seaRoutes.getSeaRouteFeed(query, { signal });
     return { route: fromApi(response.data), source: 'api' as const };
   } catch (error) {
     if (!signal.aborted && guest && backendUnavailable(error)) {
-      const id = query.next && query.sea_route_id ? nextRouteId(mocks, query.sea_route_id) : query.sea_route_id;
-      const route = id === undefined ? mocks[0] : mocks.find(route => route.id === id);
+      const route = mockRoute();
       if (route) return { route, source: 'mock' as const };
     }
     return rejectWithValue(apiError(error));

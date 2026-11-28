@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-export const DEFAULT_IMAGE = '/media/default-route.jpg';
-export const DEFAULT_VIDEO = '/media/default-route.mp4';
+export const DEFAULT_IMAGE = `${import.meta.env.BASE_URL}media/default-route.jpg`;
+export const DEFAULT_VIDEO = `${import.meta.env.BASE_URL}media/default-route.mp4`;
 
 export function RouteImage({ src, alt, className }: { src: string | null; alt: string; className?: string }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);

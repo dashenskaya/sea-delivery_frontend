@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
+    "build:pages": "tsc -b && vite build --mode pages",
+    "preview:pages": "vite preview --mode pages --host 127.0.0.1",
+    "start": "node scripts/https-proxy.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "generate-api": "node scripts/generate-api.mjs"

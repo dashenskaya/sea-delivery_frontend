@@ -16,12 +16,14 @@ export function CatalogPage() {
   return <main className="phone standard-page">
     <header className="page-header">Морские маршруты</header>
     <section className="page-content catalog-content">
-      <h1 className="page-title">Каталог маршрутов</h1>
-      <DistanceFilter value={filter} onChange={value => dispatch(setDistanceFilter(value))} onApply={() => {
-        dispatch(applyDistanceFilter()); void dispatch(fetchSeaRoutes());
-      }} />
-      <div className="route-grid">{routes.map(route => <RouteCard key={route.id} route={route} />)}</div>
-      {!loading && routes.length === 0 && <p role="status">Маршруты не найдены</p>}
+      <div className="catalog-inner">
+        <h1 className="page-title">Каталог маршрутов</h1>
+        <DistanceFilter value={filter} onChange={value => dispatch(setDistanceFilter(value))} onApply={() => {
+          dispatch(applyDistanceFilter()); void dispatch(fetchSeaRoutes());
+        }} />
+        <div className="route-grid">{routes.map(route => <RouteCard key={route.id} route={route} />)}</div>
+        {!loading && routes.length === 0 && <p role="status">Маршруты не найдены</p>}
+      </div>
     </section>
     <BottomNavigation />
     <RequestStatus />

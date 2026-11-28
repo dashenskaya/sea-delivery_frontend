@@ -10,8 +10,8 @@ export const seaRoutes: readonly SeaRoute[] = [
     "distanceNauticalMiles": 10664,
     "averagePortDelayHours": 156,
     "description": "Морской контейнерный маршрут из Китая в Нидерланды через крупнейшие торговые пути между Азией и Европой.",
-    "imageUrl": "/media/default-route.jpg",
-    "videoUrl": "/media/default-route.mp4",
+    "imageUrl": null,
+    "videoUrl": null,
     "likesCount": 5
   },
   {

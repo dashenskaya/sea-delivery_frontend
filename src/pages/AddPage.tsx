@@ -52,7 +52,7 @@ export function AddPage() {
     <header className="page-header">Морские маршруты</header>
     <section className="page-content">
       <h1 className="page-title">Добавление маршрута</h1>
-      {!draft ? <Form className="route-form" onSubmit={create}>
+      {!draft ? <Form className="route-form route-form-media" onSubmit={create}>
         <div className="media-field"><label className="media-title" htmlFor="video">Видео</label>
           <video className="media-video-preview" src={videoPreview ?? undefined} controls muted />
           <input className="media-file-input-visible" id="video" type="file" accept="video/*" required onChange={event => setVideo(event.target.files?.[0] ?? null)} /></div>
