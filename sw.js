@@ -1,4 +1,4 @@
-const VERSION = "5154e3e45764";
+const VERSION = "50b0437b61e5";
 const FILES = ["assets/index-Ba2Yj8Wr.js","assets/index-GdRyT88O.css","assets/montserrat-cyrillic-ext-wght-normal-CO5hGrJv.woff2","assets/montserrat-cyrillic-wght-normal-EAA9jha_.woff2","assets/montserrat-latin-ext-wght-normal-BsZE-iaG.woff2","assets/montserrat-latin-wght-normal-l_AIctKy.woff2","assets/montserrat-vietnamese-wght-normal-k7S-YeeD.woff2","icons/route-192.png","icons/route-512.png","index.html","manifest.webmanifest","media/default-route.jpg","media/default-route.mp4"];
 const scope = self.registration.scope;
 const cachePrefix = `sea-routes:${new URL(scope).pathname}:`;
